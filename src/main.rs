@@ -232,7 +232,53 @@ let name_number = match multiple_data_types.get(2) {
     None => println!("Error")
 };
 
- name_number
+ println!("name and number is {:?}" , name_number); 
+
+
+ // we will discuss some methods of the vectors 
+ // 1. push we know pushes the element at end 
+ // 2.pop we lnow pop's the element at end 
+
+ let mut  vec_methods = vec![10 , 20 , 30 , 40 , 50 , 60];
+    vec_methods.push(70);
+    println!("after pushing {:?}" , vec_methods);
+    vec_methods.pop();
+    println!("after poping {:?}" , vec_methods);
+
+//3.insert allows to insert the value we have to specify the index and value
+ vec_methods.insert(3, 500);  // here the first parameter is index and second is the value 
+ println!("vector after inserting at the 3rd index {:?}" ,vec_methods); 
+
+// 4. remove the value from the specific index 
+vec_methods.remove(5);
+println!("after removing the element of 5th index {:?}" , vec_methods);
+
+// 5 extend(iter) extending the vector
+vec_methods.extend([99 , 69 , 89]); // basically pushes at the last
+println!("after extend the vector{:?}" , vec_methods);
+
+// 6. append two vectors to one vector 
+
+let mut append_1 = vec![10 , 20 , 30 ];
+let mut append_2 = vec![40 , 50 , 60];
+append_1.append(&mut append_2); // here we are appending the append_2 to append_1 
+
+println!("the append_1 is {:?} and append_2 is {:?}" , append_1 , append_2);
+
+// 7 truncate(n) here we have to give the value and it reduces the vector to that's much
+
+append_1.truncate(3);
+println!("after truncating the vector {:?}" , append_1); // [10, 20, 30, 40, 50, 60] see this is of 6 elements now we are truncating it to 3 elements
+
+// 8 split_off based on the index it splits the vector 
+
+let mut split_1 = vec![1 , 2 , 3, 4, 5];
+let split_2 = split_1.split_off(3); // the vector was off five elements we split it off by 3
+println!("after splitting the vectors 1 {:?}  2{:?}" , split_1 , split_2);
+
+let mut v_sort = vec![5, 3, 1, 4, 2];
+v_sort.sort();
+println!("{:?}", v_sort);
 }
 
  fn get_user_permissions( user : &str) -> Vec<String>{
@@ -272,3 +318,5 @@ fn get_roles() -> Vec<&'static str>{
 // ┌──────┬──────┬──────┐
 // │  1   │  2   │  3   │   (contiguous)
 // └──────┴──────┴──────┘
+
+// and this is common whenever the vector goes out of the scope the values are dropped basic ownership rules apply to this also 
